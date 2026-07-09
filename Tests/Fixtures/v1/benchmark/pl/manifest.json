@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "language": "pl",
+  "audioFormat": {
+    "sampleRate": 16000,
+    "channels": 1,
+    "sampleFormat": "signedInt16"
+  },
+  "source": {
+    "name": "Google FLEURS pl_pl dev",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "url": "https://huggingface.co/datasets/google/fleurs",
+    "license": "CC-BY-4.0",
+    "attributionFile": "ATTRIBUTION.md"
+  },
+  "transcripts": {
+    "wifi": "Stwierdził, że skonstruował dzwonek do drzwi na Wi-Fi.",
+    "names": "Rzecznik Busha, Gordon Johndroe, określił przyrzeczenie Korei Północnej „wielkim krokiem w stronę wiarygodnej denuklearyzacji Półwyspu Koreańskiego”.",
+    "population": "Pierwotna populacja nie zmieniła się ani trochę i nadal musi się tak samo przystosowywać.",
+    "bishkek": "Według doniesień łupieżcze napady przeciągnęły się na całą noc przy nieobecności policji na ulicach Biszkeku."
+  },
+  "entries": [
+    {
+      "file": "01-clean-female-wifi.wav",
+      "scenarios": ["clean"],
+      "durationSeconds": 4.44,
+      "sha256": "f73a7e098401a3dc0f293b1cdbee490819c680edd49f53f55703413d6cba1fcf",
+      "speakers": [
+        {
+          "id": "speaker-female-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.44,
+          "transcriptID": "wifi"
+        }
+      ]
+    },
+    {
+      "file": "02-clean-male-wifi.wav",
+      "scenarios": ["clean"],
+      "durationSeconds": 4.98,
+      "sha256": "ad3b95164ef8ef7d437f5badc48eb0ee805d9fcc939bb630c9c2dcd6d52e16ce",
+      "speakers": [
+        {
+          "id": "speaker-male-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.98,
+          "transcriptID": "wifi"
+        }
+      ]
+    },
+    {
+      "file": "03-clean-female-names.wav",
+      "scenarios": ["clean", "englishNames"],
+      "durationSeconds": 11.58,
+      "sha256": "dbc5141ff2968b006c8efc612ca284c8d81d993a16a83aef4358f13f4f915dc3",
+      "speakers": [
+        {
+          "id": "speaker-female-2",
+          "startSeconds": 0.0,
+          "endSeconds": 11.58,
+          "transcriptID": "names"
+        }
+      ]
+    },
+    {
+      "file": "04-clean-male-bishkek.wav",
+      "scenarios": ["clean"],
+      "durationSeconds": 6.48,
+      "sha256": "f8b6d58cc493636ae008e7157955871f86909b5681377aa074e9a263d9a5d731",
+      "speakers": [
+        {
+          "id": "speaker-male-3",
+          "startSeconds": 0.0,
+          "endSeconds": 6.48,
+          "transcriptID": "bishkek"
+        }
+      ]
+    },
+    {
+      "file": "05-dialogue-two-speakers.wav",
+      "scenarios": ["oneToOne", "multiSpeaker"],
+      "durationSeconds": 13.68,
+      "sha256": "1fd4a1af0800c690023e9463d1078f78d82d90c53ca7d94cab8c9cac75d31684",
+      "speakers": [
+        {
+          "id": "speaker-female-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.44,
+          "transcriptID": "wifi"
+        },
+        {
+          "id": "speaker-male-2",
+          "startSeconds": 4.44,
+          "endSeconds": 13.68,
+          "transcriptID": "population"
+        }
+      ]
+    },
+    {
+      "file": "06-overlap-two-speakers.wav",
+      "scenarios": ["multiSpeaker", "overlap"],
+      "durationSeconds": 6.18,
+      "sha256": "9067bcca24450f6b8dc826700645510f1166826114c8981944ff62ef99937d3b",
+      "speakers": [
+        {
+          "id": "speaker-female-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.44,
+          "transcriptID": "wifi"
+        },
+        {
+          "id": "speaker-male-1",
+          "startSeconds": 1.2,
+          "endSeconds": 6.18,
+          "transcriptID": "wifi"
+        }
+      ]
+    },
+    {
+      "file": "07-dialogue-three-speakers.wav",
+      "scenarios": ["multiSpeaker"],
+      "durationSeconds": 20.22,
+      "sha256": "e46a54846cf94a84b813e59e33f44083b9ff3477b45a1e2ff1767ec69aa9aaa4",
+      "speakers": [
+        {
+          "id": "speaker-female-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.44,
+          "transcriptID": "wifi"
+        },
+        {
+          "id": "speaker-male-2",
+          "startSeconds": 4.44,
+          "endSeconds": 13.68,
+          "transcriptID": "population"
+        },
+        {
+          "id": "speaker-female-3",
+          "startSeconds": 13.68,
+          "endSeconds": 20.22,
+          "transcriptID": "population"
+        }
+      ]
+    },
+    {
+      "file": "08-noisy-dialogue.wav",
+      "scenarios": ["oneToOne", "multiSpeaker", "noise"],
+      "durationSeconds": 13.68,
+      "sha256": "39f22180aadd1c3f92835e0fad25f931bcf6fa2255e9f3cb432e29f73f505660",
+      "speakers": [
+        {
+          "id": "speaker-female-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.44,
+          "transcriptID": "wifi"
+        },
+        {
+          "id": "speaker-male-2",
+          "startSeconds": 4.44,
+          "endSeconds": 13.68,
+          "transcriptID": "population"
+        }
+      ]
+    },
+    {
+      "file": "09-quiet-telephone-male.wav",
+      "scenarios": ["lowVolume", "telephoneBand"],
+      "durationSeconds": 4.98,
+      "sha256": "7163202b2231e457fbe9c012ac428a4fb0d7acb88810097ce2b7d194fb223def",
+      "speakers": [
+        {
+          "id": "speaker-male-1",
+          "startSeconds": 0.0,
+          "endSeconds": 4.98,
+          "transcriptID": "wifi"
+        }
+      ]
+    },
+    {
+      "file": "10-overlap-names-and-male.wav",
+      "scenarios": ["englishNames", "multiSpeaker", "overlap"],
+      "durationSeconds": 11.58,
+      "sha256": "f383075c16b580da625f8ed04baaef25689b550069826ea128771c126c9fad9b",
+      "speakers": [
+        {
+          "id": "speaker-female-2",
+          "startSeconds": 0.0,
+          "endSeconds": 11.58,
+          "transcriptID": "names"
+        },
+        {
+          "id": "speaker-male-3",
+          "startSeconds": 2.2,
+          "endSeconds": 8.68,
+          "transcriptID": "bishkek"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-07-06T19:30:00Z",
+  "environment": {
+    "machine": "MacBook Pro",
+    "chip": "Apple M1 Max",
+    "memory": "32 GB",
+    "operatingSystem": "macOS 26.5.1 (25F80)",
+    "xcode": "26.6 (17F113)"
+  },
+  "software": {
+    "argmaxOSSSwiftVersion": "1.0.0",
+    "argmaxOSSSwiftRevision": "25c62997041c134b03ca82731ce2f6fd2cae1eb9",
+    "modelRepository": "argmaxinc/whisperkit-coreml",
+    "modelRevision": "97a5bf9bbc74c7d9c12c755d04dea59e672e3808",
+    "modelVariant": "openai_whisper-small_216MB",
+    "tokenizerRepository": "openai/whisper-small",
+    "audioEncoderComputeUnits": "cpuAndNeuralEngine",
+    "textDecoderComputeUnits": "cpuAndNeuralEngine"
+  },
+  "fixtureSet": {
+    "manifest": "Tests/Fixtures/v1/benchmark/pl/manifest.json",
+    "source": "Google FLEURS pl_pl dev",
+    "sourceRevision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "fileCount": 10,
+    "audioSeconds": 97.8
+  },
+  "measurement": {
+    "mode": "Argmax CLI cold process, one model load, sequential files",
+    "networkRequired": false,
+    "transcriptsStoredInReport": false,
+    "wallSeconds": 53.6,
+    "modelLoadingSeconds": 42.624149,
+    "pipelineSeconds": 10.577566,
+    "inferenceRealTimeFactor": 0.108155,
+    "wallRealTimeFactor": 0.548057,
+    "peakResidentBytes": 231505920,
+    "energyMeasured": false
+  },
+  "warmMeasurement": {
+    "mode": "Argmax CLI warm Core ML cache, one model load, sequential files",
+    "networkRequired": false,
+    "wallSeconds": 11.12,
+    "modelLoadingSeconds": 0.915417,
+    "pipelineSeconds": 10.164428,
+    "inferenceRealTimeFactor": 0.103931,
+    "wallRealTimeFactor": 0.113701,
+    "peakResidentBytes": 161382400,
+    "energyMeasured": false
+  },
+  "quality": {
+    "microWordErrorRate": 0.426316,
+    "microCharacterErrorRate": 0.29326,
+    "byScenario": {
+      "clean": {
+        "fileCount": 4,
+        "microWordErrorRate": 0.22449,
+        "microCharacterErrorRate": 0.07074,
+        "realTimeFactor": 0.151103
+      },
+      "englishNames": {
+        "fileCount": 2,
+        "microWordErrorRate": 0.723404,
+        "microCharacterErrorRate": 0.474432,
+        "realTimeFactor": 0.100408
+      },
+      "lowVolume": {
+        "fileCount": 1,
+        "microWordErrorRate": 0.222222,
+        "microCharacterErrorRate": 0.068182,
+        "realTimeFactor": 0.137621
+      },
+      "multiSpeaker": {
+        "fileCount": 5,
+        "microWordErrorRate": 0.515152,
+        "microCharacterErrorRate": 0.399731,
+        "realTimeFactor": 0.087847
+      },
+      "noise": {
+        "fileCount": 1,
+        "microWordErrorRate": 0.826087,
+        "microCharacterErrorRate": 0.680672,
+        "realTimeFactor": 0.048729
+      },
+      "oneToOne": {
+        "fileCount": 2,
+        "microWordErrorRate": 0.5,
+        "microCharacterErrorRate": 0.378151,
+        "realTimeFactor": 0.08215
+      },
+      "overlap": {
+        "fileCount": 2,
+        "microWordErrorRate": 0.857143,
+        "microCharacterErrorRate": 0.655949,
+        "realTimeFactor": 0.100908
+      },
+      "telephoneBand": {
+        "fileCount": 1,
+        "microWordErrorRate": 0.222222,
+        "microCharacterErrorRate": 0.068182,
+        "realTimeFactor": 0.137621
+      }
+    }
+  },
+  "remainingValidation": [
+    "energy measurement through Instruments",
+    "Apple M1 with 8 GB RAM"
+  ]
+}

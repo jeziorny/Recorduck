@@ -1,0 +1,311 @@
+name: Nagrywacz
+
+configs:
+  Debug: debug
+  Release: release
+
+options:
+  bundleIdPrefix: pl.jakubjeziorny
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.2"
+  generateEmptyDirectories: true
+  minimumXcodeGenVersion: 2.45.4
+  xcodeVersion: "15.4"
+
+settings:
+  base:
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Automatic
+    MACOSX_DEPLOYMENT_TARGET: "14.2"
+    NAGRYWACZ_APP_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck
+    ONLY_ACTIVE_ARCH: false
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: true
+    SWIFT_VERSION: "6.0"
+
+packages:
+  ArgmaxOSS:
+    url: https://github.com/argmaxinc/argmax-oss-swift
+    exactVersion: 1.0.0
+
+targets:
+  NagrywaczApp:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: NagrywaczApp/Sources
+      - path: NagrywaczApp/Resources
+        excludes:
+          - Info.plist
+        buildPhase: resources
+    dependencies:
+      - target: Shared
+      - target: NagrywaczCore
+      - target: NagrywaczAudio
+      - target: NagrywaczAudioHAL
+      - target: NagrywaczAudioAtomics
+      - target: TranscriptionWorker
+        embed: true
+    settings:
+      base:
+        ENABLE_DEBUG_DYLIB: false
+        ENABLE_HARDENED_RUNTIME: true
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: NagrywaczApp/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: "$(NAGRYWACZ_APP_BUNDLE_IDENTIFIER)"
+        PRODUCT_NAME: Recorduck
+        SWIFT_STRICT_CONCURRENCY: complete
+  TranscriptionWorker:
+    type: xpc-service
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: TranscriptionWorker/Sources
+    dependencies:
+      - target: Shared
+        link: true
+      - package: ArgmaxOSS
+        product: WhisperKit
+      - package: ArgmaxOSS
+        product: SpeakerKit
+    settings:
+      base:
+        ENABLE_DEBUG_DYLIB: false
+        ENABLE_HARDENED_RUNTIME: true
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: TranscriptionWorker/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.TranscriptionWorker
+        PRODUCT_NAME: TranscriptionWorker
+        SKIP_INSTALL: true
+        SWIFT_STRICT_CONCURRENCY: complete
+  Shared:
+    type: com.apple.product-type.library.static
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: Shared/Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.Shared
+        PRODUCT_NAME: Shared
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczCore:
+    type: com.apple.product-type.library.static
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: NagrywaczCore/Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.Core
+        PRODUCT_NAME: NagrywaczCore
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczAudioAtomics:
+    type: library.static
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: NagrywaczAudio/Atomics/AtomicUInt64.c
+      - path: NagrywaczAudio/Atomics/AtomicUInt64.h
+        headerVisibility: public
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.AudioAtomics
+        PRODUCT_NAME: NagrywaczAudioAtomics
+  NagrywaczAudio:
+    type: com.apple.product-type.library.static
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: NagrywaczAudio/Sources
+    dependencies:
+      - target: NagrywaczCore
+      - target: NagrywaczAudioAtomics
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.Audio
+        PRODUCT_NAME: NagrywaczAudio
+        SWIFT_OBJC_BRIDGING_HEADER: "$(SRCROOT)/NagrywaczAudio/Atomics/AtomicUInt64.h"
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczAudioHAL:
+    type: com.apple.product-type.library.static
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: NagrywaczAudioHAL/Sources
+    dependencies:
+      - target: NagrywaczCore
+      - target: NagrywaczAudio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.AudioHAL
+        PRODUCT_NAME: NagrywaczAudioHAL
+        SWIFT_STRICT_CONCURRENCY: complete
+  TestingSupport:
+    type: com.apple.product-type.library.static
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: TestingSupport/Sources
+    dependencies:
+      - target: Shared
+      - target: NagrywaczCore
+      - target: NagrywaczAudio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.TestingSupport
+        PRODUCT_NAME: TestingSupport
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: Tests/NagrywaczTests
+    dependencies:
+      - target: Shared
+      - target: NagrywaczCore
+      - target: NagrywaczAudio
+      - target: NagrywaczAudioHAL
+      - target: NagrywaczAudioAtomics
+      - target: TestingSupport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.Tests
+        PRODUCT_NAME: NagrywaczTests
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczIntegrationTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: Tests/NagrywaczIntegrationTests
+      - path: Tests/Fixtures
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: NagrywaczCore
+      - target: NagrywaczAudio
+      - target: NagrywaczAudioHAL
+      - target: NagrywaczAudioAtomics
+      - target: TestingSupport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.IntegrationTests
+        PRODUCT_NAME: NagrywaczIntegrationTests
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczMLTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: Tests/NagrywaczMLTests
+      - path: Tests/Fixtures
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.MLTests
+        PRODUCT_NAME: NagrywaczMLTests
+        SWIFT_STRICT_CONCURRENCY: complete
+  NagrywaczHardwareTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.2"
+    sources:
+      - path: Tests/NagrywaczHardwareTests
+    dependencies:
+      - target: NagrywaczCore
+      - target: NagrywaczAudio
+      - target: NagrywaczAudioHAL
+      - target: NagrywaczAudioAtomics
+    settings:
+      base:
+        INFOPLIST_KEY_NSAudioCaptureUsageDescription: Recorduck wymaga dostępu do dźwięku systemowego na potrzeby testu Process Tap.
+        PRODUCT_BUNDLE_IDENTIFIER: pl.jakubjeziorny.Recorduck.HardwareTests
+        PRODUCT_NAME: NagrywaczHardwareTests
+        SWIFT_STRICT_CONCURRENCY: complete
+
+schemes:
+  Debug:
+    build:
+      targets:
+        NagrywaczApp:
+          - run
+          - test
+          - profile
+          - analyze
+    run:
+      config: Debug
+    profile:
+      config: Debug
+    analyze:
+      config: Debug
+  Release:
+    build:
+      targets:
+        NagrywaczApp:
+          - run
+          - archive
+          - profile
+          - analyze
+    run:
+      config: Release
+    profile:
+      config: Release
+    analyze:
+      config: Release
+    archive:
+      config: Release
+  Fast:
+    build:
+      targets:
+        NagrywaczTests:
+          - test
+    test:
+      config: Debug
+      testPlans:
+        - path: TestPlans/Fast.xctestplan
+          defaultPlan: true
+  Tests:
+    build:
+      targets:
+        NagrywaczTests:
+          - test
+        NagrywaczIntegrationTests:
+          - test
+        NagrywaczMLTests:
+          - test
+        NagrywaczHardwareTests:
+          - test
+    test:
+      config: Debug
+      testPlans:
+        - path: TestPlans/Fast.xctestplan
+          defaultPlan: true
+        - path: TestPlans/Integration.xctestplan
+        - path: TestPlans/ML.xctestplan
+        - path: TestPlans/Hardware.xctestplan
+  Tests-TSAN:
+    build:
+      targets:
+        NagrywaczTests:
+          - test
+    test:
+      config: Debug
+      enableThreadSanitizer: true
+      testPlans:
+        - path: TestPlans/Fast.xctestplan
+          defaultPlan: true
+  Tests-ASAN:
+    build:
+      targets:
+        NagrywaczIntegrationTests:
+          - test
+    test:
+      config: Debug
+      enableAddressSanitizer: true
+      testPlans:
+        - path: TestPlans/Integration.xctestplan
+          defaultPlan: true

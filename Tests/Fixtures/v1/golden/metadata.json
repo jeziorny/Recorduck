@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "sessionID": "00000000-0000-4000-8000-000000000002",
+  "language": "pl",
+  "durationMilliseconds": 2000,
+  "speakers": [
+    "Ja",
+    "Rozmówca 1"
+  ],
+  "artifacts": {
+    "audio": "nagranie.m4a",
+    "transcript": "transkrypcja.md"
+  }
+}

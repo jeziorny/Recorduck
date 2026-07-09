@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-07-06T17:16:37Z",
+  "environment": {
+    "machine": "MacBook Pro",
+    "chip": "Apple M1 Max",
+    "memory": "32 GB",
+    "operatingSystem": "macOS 26.5.1 (25F80)",
+    "xcode": "26.6 (17F113)",
+    "xcodegen": "2.45.4"
+  },
+  "software": {
+    "argmaxOSSSwiftVersion": "1.0.0",
+    "argmaxOSSSwiftRevision": "25c62997041c134b03ca82731ce2f6fd2cae1eb9",
+    "modelRepository": "argmaxinc/whisperkit-coreml",
+    "modelRevision": "97a5bf9bbc74c7d9c12c755d04dea59e672e3808",
+    "modelVariant": "openai_whisper-small_216MB",
+    "modelPayloadBytes": 217350763,
+    "tokenizerRepository": "openai/whisper-small"
+  },
+  "fixture": {
+    "source": "argmaxinc/argmax-oss-swift v1.0.0 Tests/WhisperKitTests/Resources/jfk.wav",
+    "redistributed": false,
+    "sha256": "59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e",
+    "durationSeconds": 11.0,
+    "language": "en"
+  },
+  "runs": [
+    {
+      "cacheState": "coldCoreMLSpecialization",
+      "processingDurationSeconds": 45.796467792,
+      "peakResidentBytes": 230719488,
+      "residentBytesBeforeLoad": 9142272,
+      "residentBytesAfterUnload": 104382464
+    },
+    {
+      "cacheState": "warm",
+      "processingDurationSeconds": 2.430742084,
+      "peakResidentBytes": 123584512,
+      "residentBytesBeforeLoad": 9076736,
+      "residentBytesAfterUnload": 77873152,
+      "workerResidentBytesThreeSecondsAfterDisconnect": 1196032
+    },
+    {
+      "cacheState": "warm",
+      "processingDurationSeconds": 2.4260145,
+      "peakResidentBytes": 123846656,
+      "residentBytesBeforeLoad": 9093120,
+      "residentBytesAfterUnload": 78151680,
+      "workerStateThreeSecondsAfterDisconnect": "R",
+      "workerResidentBytesThreeSecondsAfterDisconnect": 1196032
+    }
+  ],
+  "outputShape": {
+    "detectedLanguage": "en",
+    "segmentCount": 2,
+    "transcriptCharacterCount": 108,
+    "transcriptStoredInReport": false
+  },
+  "decision": {
+    "worker": "xpc",
+    "reason": "Warm XPC runs release the model working set after connection invalidation; the measured process RSS after three seconds is approximately 1.2 MB.",
+    "helperFallbackRequired": false,
+    "remainingValidation": [
+      "WhisperKit Large compressed",
+      "Apple M1 with 8 GB RAM",
+      "Polish benchmark fixture set"
+    ]
+  }
+}

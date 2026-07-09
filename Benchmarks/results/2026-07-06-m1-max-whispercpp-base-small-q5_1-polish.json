@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-07-06T19:00:00Z",
+  "environment": {
+    "machine": "MacBook Pro",
+    "chip": "Apple M1 Max",
+    "memory": "32 GB",
+    "operatingSystem": "macOS 26.5.1 (25F80)",
+    "cmake": "4.3.4"
+  },
+  "software": {
+    "repository": "ggml-org/whisper.cpp",
+    "version": "v1.9.1",
+    "revision": "f049fff95a089aa9969deb009cdd4892b3e74916",
+    "backend": "Metal, Accelerate and four CPU threads",
+    "flashAttention": true
+  },
+  "fixtureSet": {
+    "manifest": "Tests/Fixtures/v1/benchmark/pl/manifest.json",
+    "source": "Google FLEURS pl_pl dev",
+    "sourceRevision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "license": "CC-BY-4.0",
+    "fileCount": 10,
+    "audioSeconds": 97.8
+  },
+  "models": {
+    "base": {
+      "file": "ggml-base.bin",
+      "bytes": 147951465,
+      "sha256": "60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe",
+      "measurement": {
+        "wallSeconds": 2.22,
+        "modelLoadingSeconds": 0.06997,
+        "pipelineSeconds": 2.08055,
+        "inferenceRealTimeFactor": 0.021274,
+        "wallRealTimeFactor": 0.022699,
+        "peakResidentBytes": 359579648,
+        "energyMeasured": false
+      },
+      "firstObservedProcess": {
+        "wallSeconds": 12.32,
+        "peakResidentBytes": 371589120,
+        "timingBreakdownAvailable": false,
+        "note": "The first run compiled the Metal pipeline while timing logs were suppressed; the adapter rejected that incomplete report."
+      },
+      "quality": {
+        "microWordErrorRate": 0.594737,
+        "microCharacterErrorRate": 0.32969
+      }
+    },
+    "smallQ5_1": {
+      "file": "ggml-small-q5_1.bin",
+      "bytes": 190085487,
+      "sha256": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb",
+      "measurement": {
+        "wallSeconds": 4.34,
+        "modelLoadingSeconds": 0.08116,
+        "pipelineSeconds": 4.18712,
+        "inferenceRealTimeFactor": 0.042813,
+        "wallRealTimeFactor": 0.044376,
+        "peakResidentBytes": 508837888,
+        "energyMeasured": false
+      },
+      "repeatMeasurement": {
+        "wallSeconds": 4.02,
+        "modelLoadingSeconds": 0.09291,
+        "pipelineSeconds": 3.85632,
+        "inferenceRealTimeFactor": 0.039431,
+        "wallRealTimeFactor": 0.041104,
+        "peakResidentBytes": 509050880,
+        "energyMeasured": false
+      },
+      "quality": {
+        "microWordErrorRate": 0.368421,
+        "microCharacterErrorRate": 0.243169
+      }
+    }
+  },
+  "method": {
+    "modelLoadsPerRun": 1,
+    "filesProcessedSequentially": 10,
+    "networkRequired": false,
+    "transcriptsStoredInReport": false,
+    "perScenarioTiming": "Aggregate inference time is allocated proportionally by fixture duration; per-scenario RTF is therefore descriptive, not independently measured."
+  },
+  "decision": {
+    "status": "priority backlog experiment",
+    "reason": "Small Q5_1 is faster and more accurate than WhisperKit Small on this fixture set, but its measured process peak RSS is about 509 MB. RSS is not directly comparable with Core ML because Core ML uses external services. A Swift/helper lifecycle integration, energy measurement and M1/8 GB run are required before changing the MVP backend."
+  }
+}

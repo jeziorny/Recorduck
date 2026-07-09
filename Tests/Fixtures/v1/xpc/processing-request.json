@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "requestID": "00000000-0000-4000-8000-000000000001",
+  "sessionID": "00000000-0000-4000-8000-000000000002",
+  "kind": "transcribe",
+  "language": "pl",
+  "microphoneTrack": "segments/microphone-0001.caf",
+  "remoteTrack": "segments/remote-0001.caf"
+}

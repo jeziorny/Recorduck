@@ -1,0 +1,11 @@
+Nagrywacz.xcodeproj/
+DerivedData/
+TestResults/
+*.xcresult
+.models/
+.DS_Store
+Build/
+*.app/
+*.log
+__pycache__/
+*.pyc

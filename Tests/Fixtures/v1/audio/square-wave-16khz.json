@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "sampleRate": 16000,
+  "channelCount": 1,
+  "bitsPerChannel": 16,
+  "frameCount": 1600,
+  "halfPeriodFrames": 20,
+  "amplitude": 8192,
+  "expectedPCMSHA256": "2e97728307060cc6eee2a8f45a187dff2a0686cb6043d9765ae840444dbc368c",
+  "expectedCAFSHA256": "7f4c9214267e0ac109d2f81ba1c69d24d08f3e1ca9090987c858150fdbe434a7"
+}

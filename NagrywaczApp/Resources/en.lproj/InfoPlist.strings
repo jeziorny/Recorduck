@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Recorduck needs microphone access to record your voice during a call.";
+"NSAudioCaptureUsageDescription" = "Recorduck needs system audio access to record the other call participants.";

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+project_root="$(cd "$script_dir/.." && pwd)"
+
+bash "$script_dir/test-lane.sh" fast integration ml
+python3 -m unittest discover \
+  -s "$project_root/Tests/Tools" \
+  -p "test_*.py"

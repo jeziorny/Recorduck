@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.name }}
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Fast
+            lane: fast
+            command: bash scripts/test-fast
+          - name: Integration
+            lane: integration
+            command: bash scripts/test-integration
+
+    env:
+      NAGRYWACZ_TEST_RESULTS_DIR: ${{ runner.temp }}/TestResults
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_26.4.1.app
+
+      - name: Install XcodeGen
+        run: |
+          brew install xcodegen
+          test "$(xcodegen --version)" = "Version: 2.45.4"
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build Release
+        run: |
+          xcodebuild \
+            -project Nagrywacz.xcodeproj \
+            -scheme Release \
+            -configuration Release \
+            -destination "generic/platform=macOS" \
+            -derivedDataPath "$RUNNER_TEMP/ReleaseDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Run ${{ matrix.name }} lane
+        run: ${{ matrix.command }}
+
+      - name: Export coverage report
+        if: always()
+        run: |
+          mkdir -p "$NAGRYWACZ_TEST_RESULTS_DIR"
+          result_bundle="$(
+            find "$NAGRYWACZ_TEST_RESULTS_DIR" \
+              -maxdepth 1 \
+              -type d \
+              -name '*.xcresult' \
+              -print \
+              -quit
+          )"
+          if [[ -n "$result_bundle" ]]; then
+            xcrun xccov view \
+              --report \
+              "$result_bundle" \
+              > "$NAGRYWACZ_TEST_RESULTS_DIR/${{ matrix.lane }}-coverage.txt"
+          fi
+
+      - name: Upload TestResults
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults-${{ matrix.lane }}
+          path: ${{ env.NAGRYWACZ_TEST_RESULTS_DIR }}
+          if-no-files-found: error
+          retention-days: 14

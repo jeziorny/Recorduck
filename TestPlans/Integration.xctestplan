@@ -1,0 +1,28 @@
+{
+  "configurations": [
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Default",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": true,
+    "targetForVariableExpansion": {
+      "containerPath": "container:Nagrywacz.xcodeproj",
+      "identifier": "05880595DBE5C917C5E11CCC",
+      "name": "NagrywaczIntegrationTests"
+    }
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Nagrywacz.xcodeproj",
+        "identifier": "05880595DBE5C917C5E11CCC",
+        "name": "NagrywaczIntegrationTests"
+      }
+    }
+  ],
+  "version": 1
+}

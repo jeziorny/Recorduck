@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Recorduck potrzebuje dostępu do mikrofonu, aby zapisać Twój głos podczas rozmowy.";
+"NSAudioCaptureUsageDescription" = "Recorduck potrzebuje dostępu do dźwięku systemowego, aby zapisać głosy pozostałych uczestników rozmowy.";

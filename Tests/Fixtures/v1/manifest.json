@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "kind": "audioRecipe",
+      "path": "audio/square-wave-16khz.json",
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "sha256": "3d33fe1a1050f9b0a5a6fe58b1828c221c81e3f589f5fcbc4f06da664f0ee2af"
+    },
+    {
+      "kind": "xpcPayload",
+      "path": "xpc/processing-request.json",
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "sha256": "a6b58ee71de1532af83046b40412ddafa663a5358e5c04844f43cdf6bd418117"
+    },
+    {
+      "kind": "sessionManifest",
+      "path": "session/session.json",
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "sha256": "257d9ea2d67453c7ac043dc8f4e1264a7eb635bdd58e5a2c67eda9c13aad8547"
+    },
+    {
+      "kind": "markdownGolden",
+      "path": "golden/transkrypcja.md",
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "sha256": "686c7f18e2c5456bda0277a4cba1073d1094b335c3e72d6d4231f7193ae3ef64"
+    },
+    {
+      "kind": "jsonGolden",
+      "path": "golden/metadata.json",
+      "source": "synthetic",
+      "license": "CC0-1.0",
+      "sha256": "5a98c9a7a4d91889d3193c2eb3c74e1ab57341dba70ff1b4eb69c88a5ea60630"
+    }
+  ]
+}
