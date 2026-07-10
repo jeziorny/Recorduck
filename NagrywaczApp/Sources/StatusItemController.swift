@@ -213,12 +213,28 @@ final class StatusItemController: NSObject {
                 self?.applyRecordingStatus(status)
                 self?.refreshSources()
             } catch {
-                self?.stateItem.title = "Błąd startu: \(error)"
-                self?.startRecordingItem.isEnabled = true
-                self?.startMeetRecordingItem.isEnabled = true
-                self?.stopRecordingItem.isEnabled = false
+                self?.applyStartFailure(error)
             }
         }
+    }
+
+    private func applyStartFailure(_ error: Error) {
+        stateItem.title = "Nie rozpoczęto nagrywania"
+        startRecordingItem.isEnabled = true
+        startMeetRecordingItem.isEnabled = true
+        stopRecordingItem.isEnabled = false
+        statusItem.button?.contentTintColor = nil
+        showStartFailureAlert(message: String(describing: error))
+        refreshSources()
+    }
+
+    private func showStartFailureAlert(message: String) {
+        let alert = NSAlert()
+        alert.messageText = "Nie udało się rozpocząć nagrywania"
+        alert.informativeText = message
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "OK")
+        alert.runModal()
     }
 
     @objc

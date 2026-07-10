@@ -48,6 +48,12 @@ Ten plik zapisuje wykonane zmiany techniczne, wyniki walidacji i otwarte ogranic
     - `ML passed (1 tests)`:
       `TestResults/20260710-123502-58673-ML.xcresult`;
     - narzędzia Python: `Ran 8 tests ... OK`.
+- Poprawiono feedback przy próbie startu bez aktywnego źródła audio: menu
+  wraca do stanu `Nie rozpoczęto nagrywania`, przycisk stop pozostaje
+  wyłączony, a aplikacja pokazuje alert z przyczyną błędu. README opisuje,
+  że test bez aktywnego Meet/Chrome/Teams/Zoom nie tworzy sesji ani plików.
+- Walidacja po poprawce feedbacku startu: `bash scripts/test-fast` przeszedł:
+  `TestResults/20260710-214640-80827-Fast.xcresult`.
 
 ### Ustawienia folderu transkrypcji
 

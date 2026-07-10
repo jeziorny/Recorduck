@@ -47,6 +47,11 @@ Przegladarka ani aplikacja konferencyjna nie dostaje platformowego zdarzenia
 „recording”, bo Recorduck nie uzywa ich wbudowanych funkcji nagrywania. macOS
 nadal pokazuje systemowe zgody dla mikrofonu i audio capture.
 
+Start nagrywania wymaga aktywnego zrodla audio po stronie aplikacji
+konferencyjnej lub przegladarki. Test „na sucho”, bez Meet/Chrome/Teams/Zoom z
+odtwarzanym dzwiekiem, nie tworzy sesji ani plikow nagrania; aplikacja pokazuje
+wtedy komunikat, ze nagrywanie nie zostalo rozpoczęte.
+
 ## Google Meet launcher
 
 Repo zawiera lokalne rozszerzenie Chrome:
