@@ -29,6 +29,23 @@ struct FileSessionStoreTests {
         #expect(try await store.recoverableSessions() == [session])
     }
 
+    @Test("Custom sessions directory stores sessions directly under that folder")
+    func customSessionsDirectoryStoresSessionsDirectlyUnderFolder() async throws {
+        let destination = try temporaryDirectory()
+            .appendingPathComponent("Transkrypcje", isDirectory: true)
+        let store = FileSessionStore(sessionsDirectory: destination)
+        let session = fixtureSession(idSuffix: 11, state: .queued)
+
+        try await store.save(session)
+
+        let sessionDirectory = store.sessionDirectory(for: session.id)
+        #expect(
+            sessionDirectory.deletingLastPathComponent()
+                == destination.standardizedFileURL.resolvingSymlinksInPath()
+        )
+        #expect(fileExists(sessionDirectory.appendingPathComponent("session.json")))
+    }
+
     @Test("Journal is append-only NDJSON and redacts free-form messages")
     func journalIsAppendOnlyAndPrivacySafe() async throws {
         let root = try temporaryDirectory()

@@ -27,6 +27,21 @@ public actor FileSessionStore:
         self.fileManager = fileManager
     }
 
+    public init(
+        sessionsDirectory: URL,
+        atomicWriter: any AtomicFileWriting = POSIXAtomicFileWriter(),
+        fileManager: FileManager = .default
+    ) {
+        let standardizedSessionsDirectory = sessionsDirectory
+            .standardizedFileURL
+            .resolvingSymlinksInPath()
+        applicationSupportDirectory = standardizedSessionsDirectory
+            .deletingLastPathComponent()
+        self.sessionsDirectory = standardizedSessionsDirectory
+        self.atomicWriter = atomicWriter
+        self.fileManager = fileManager
+    }
+
     public nonisolated func sessionDirectory(for id: UUID) -> URL {
         sessionsDirectory
             .appendingPathComponent(id.uuidString, isDirectory: true)

@@ -9,6 +9,8 @@ final class StatusItemController: NSObject {
     private let permissionCoordinator: PermissionCoordinator
     private let sourceResolver: AudioSourceResolver
     private let recordingController: ManualRecordingController
+    private let destinationSettingsWindowController:
+        DestinationSettingsWindowController
     private let menu = NSMenu()
     private let stateItem = NSMenuItem()
     private let startRecordingItem = NSMenuItem()
@@ -25,11 +27,15 @@ final class StatusItemController: NSObject {
         statusBar: NSStatusBar,
         permissionCoordinator: PermissionCoordinator,
         recordingController: ManualRecordingController,
+        destinationSettingsWindowController:
+            DestinationSettingsWindowController,
         sourceResolver: AudioSourceResolver = AudioSourceResolver()
     ) {
         self.permissionCoordinator = permissionCoordinator
         self.sourceResolver = sourceResolver
         self.recordingController = recordingController
+        self.destinationSettingsWindowController =
+            destinationSettingsWindowController
         statusItem = statusBar.statusItem(withLength: NSStatusItem.squareLength)
         super.init()
 
@@ -86,6 +92,15 @@ final class StatusItemController: NSObject {
         refreshSourcesItem.target = self
         refreshSourcesItem.action = #selector(refreshSourcesFromMenu)
         menu.addItem(refreshSourcesItem)
+
+        menu.addItem(.separator())
+        let settingsItem = NSMenuItem(
+            title: "Ustawienia...",
+            action: #selector(openSettings),
+            keyEquivalent: ","
+        )
+        settingsItem.target = self
+        menu.addItem(settingsItem)
 
         menu.addItem(.separator())
         let quitItem = NSMenuItem(
@@ -198,12 +213,28 @@ final class StatusItemController: NSObject {
                 self?.applyRecordingStatus(status)
                 self?.refreshSources()
             } catch {
-                self?.stateItem.title = "Błąd startu: \(error)"
-                self?.startRecordingItem.isEnabled = true
-                self?.startMeetRecordingItem.isEnabled = true
-                self?.stopRecordingItem.isEnabled = false
+                self?.applyStartFailure(error)
             }
         }
+    }
+
+    private func applyStartFailure(_ error: Error) {
+        stateItem.title = "Nie rozpoczęto nagrywania"
+        startRecordingItem.isEnabled = true
+        startMeetRecordingItem.isEnabled = true
+        stopRecordingItem.isEnabled = false
+        statusItem.button?.contentTintColor = nil
+        showStartFailureAlert(message: String(describing: error))
+        refreshSources()
+    }
+
+    private func showStartFailureAlert(message: String) {
+        let alert = NSAlert()
+        alert.messageText = "Nie udało się rozpocząć nagrywania"
+        alert.informativeText = message
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: "OK")
+        alert.runModal()
     }
 
     @objc
@@ -223,6 +254,11 @@ final class StatusItemController: NSObject {
                 self?.stopRecordingItem.isEnabled = true
             }
         }
+    }
+
+    @objc
+    private func openSettings() {
+        destinationSettingsWindowController.showSettings()
     }
 
     private func refreshSources() {
@@ -317,64 +353,11 @@ private enum RecordingStartRequest {
 
 private enum StatusItemIcon {
     static func makeImage() -> NSImage {
-        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { bounds in
-            draw(in: bounds)
-            return true
-        }
+        let image = NSImage(named: "RecorduckMenuBar-Template")
+            ?? NSImage(size: NSSize(width: 18, height: 18))
+        image.size = NSSize(width: 18, height: 18)
         image.isTemplate = true
         image.accessibilityDescription = "Recorduck"
         return image
-    }
-
-    private static func draw(in bounds: NSRect) {
-        let unit = min(bounds.width, bounds.height) / 18
-        NSColor.black.setFill()
-
-        let body = NSBezierPath(ovalIn: NSRect(
-            x: bounds.midX - 6.8 * unit,
-            y: bounds.midY - 5.0 * unit,
-            width: 10.2 * unit,
-            height: 8.2 * unit
-        ))
-        body.fill()
-
-        let head = NSBezierPath(ovalIn: NSRect(
-            x: bounds.midX - 4.8 * unit,
-            y: bounds.midY + 1.2 * unit,
-            width: 6.2 * unit,
-            height: 6.2 * unit
-        ))
-        head.fill()
-
-        let beak = NSBezierPath()
-        beak.move(to: NSPoint(x: bounds.midX + 0.3 * unit, y: bounds.midY + 4.3 * unit))
-        beak.line(to: NSPoint(x: bounds.midX + 5.5 * unit, y: bounds.midY + 3.3 * unit))
-        beak.line(to: NSPoint(x: bounds.midX + 0.5 * unit, y: bounds.midY + 2.1 * unit))
-        beak.close()
-        beak.fill()
-
-        let tail = NSBezierPath()
-        tail.move(to: NSPoint(x: bounds.midX - 6.0 * unit, y: bounds.midY - 0.6 * unit))
-        tail.line(to: NSPoint(x: bounds.midX - 8.0 * unit, y: bounds.midY + 1.6 * unit))
-        tail.line(to: NSPoint(x: bounds.midX - 7.0 * unit, y: bounds.midY - 2.2 * unit))
-        tail.close()
-        tail.fill()
-
-        let foot = NSBezierPath(ovalIn: NSRect(
-            x: bounds.midX - 5.3 * unit,
-            y: bounds.midY - 6.8 * unit,
-            width: 6.2 * unit,
-            height: 2.0 * unit
-        ))
-        foot.fill()
-
-        let recordDotSize = 3.0 * unit
-        let recordDot = NSRect(
-            x: bounds.midX + 4.2 * unit,
-            y: bounds.midY - 6.2 * unit,
-            width: recordDotSize,
-            height: recordDotSize
-        )
-        NSBezierPath(ovalIn: recordDot).fill()
     }
 }

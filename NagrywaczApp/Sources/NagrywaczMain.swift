@@ -19,6 +19,8 @@ enum NagrywaczMain {
 @MainActor
 private final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItemController: StatusItemController?
+    private var destinationSettingsWindowController:
+        DestinationSettingsWindowController?
     private var transcriptionWorkerClient: TranscriptionWorkerClient?
     private var pendingDeepLinks: [NagrywaczDeepLink] = []
     #if DEBUG
@@ -65,15 +67,28 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         let sessionStore = FileSessionStore(
             applicationSupportDirectory: applicationSupportDirectory
         )
+        let destinationFolderBookmarkStore =
+            DestinationFolderBookmarkStore(
+                applicationSupportDirectory: applicationSupportDirectory
+            )
         let sourceResolver = AudioSourceResolver()
         let recordingController = ManualRecordingController(
             sessionStore: sessionStore,
+            destinationFolderBookmarkStore: destinationFolderBookmarkStore,
             sourceResolver: sourceResolver
         )
+        let settingsWindowController =
+            DestinationSettingsWindowController(
+                applicationSupportDirectory: applicationSupportDirectory,
+                destinationFolderBookmarkStore:
+                    destinationFolderBookmarkStore
+            )
+        destinationSettingsWindowController = settingsWindowController
         statusItemController = StatusItemController(
             statusBar: .system,
             permissionCoordinator: permissionCoordinator,
             recordingController: recordingController,
+            destinationSettingsWindowController: settingsWindowController,
             sourceResolver: sourceResolver
         )
         flushPendingDeepLinks()
