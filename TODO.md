@@ -965,6 +965,10 @@ Każdy eksperyment sprzętowy rozpoczyna się od harnessu zapisującego oczekiwa
   - Zależności: U6.1.
   - Rezultat: możliwość zmiany konfiguracji po onboardingu.
   - Ukończone, gdy: zmiana podczas nagrania jest zablokowana lub wymaga zakończenia sesji.
+  - Stan częściowy: folder transkrypcji jest dostępny w `Ustawienia...`,
+    zapisuje security-scoped bookmark i wpływa na nowe sesje. Aktywna sesja
+    zachowuje folder wybrany przy starcie. Źródło i mikrofon nadal wymagają
+    osobnych ustawień.
 
 - [ ] Dodać ekran zarządzania modelami.
   - Zależności: M4.1.

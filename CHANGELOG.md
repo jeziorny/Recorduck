@@ -2,6 +2,78 @@
 
 Ten plik zapisuje wykonane zmiany techniczne, wyniki walidacji i otwarte ograniczenia. Każda zmiana kodu, skryptów, testów, architektury lub konfiguracji powinna mieć tutaj albo w `TODO.md`/`Benchmarks/README.md` jawny wpis.
 
+## 2026-07-10
+
+### Assety identyfikacji Recorduck
+
+- Podmieniono `NagrywaczApp/Resources/Recorduck.icns` na ikonę wygenerowaną z
+  dostarczonych assetów `RecorduckIcon-*`.
+- Dodano do bundle template PNG dla menu bar:
+  `RecorduckMenuBar-Template.png` i `RecorduckMenuBar-Template@2x.png`.
+- Dodano maskotkę identyfikacyjną do zasobów aplikacji:
+  `RecorduckMascot-512.png` i `RecorduckMascot-1024.png`.
+- Okno `Ustawienia...` pokazuje maskotkę `RecorduckMascot-512` w nagłówku,
+  żeby asset identyfikacyjny był widoczny w aplikacji, nie tylko spakowany w
+  bundle.
+- `StatusItemController` ładuje ikonę menu bar z zasobu bundle zamiast
+  ręcznie rysować ją w kodzie.
+- Walidacja:
+  - `xcodegen generate --spec project.yml --project . --project-root . --quiet`;
+  - `plutil -lint NagrywaczApp/Resources/Info.plist`;
+  - `iconutil -c iconset NagrywaczApp/Resources/Recorduck.icns`;
+  - `rg` potwierdził obecność nowych zasobów w
+    `Nagrywacz.xcodeproj/project.pbxproj`.
+  - manualny build app targetu:
+    `xcodebuild -project Nagrywacz.xcodeproj -scheme Debug -configuration Debug -destination 'platform=macOS' -derivedDataPath /tmp/recorduck-manual-build CODE_SIGNING_ALLOWED=NO build`
+    zakończył się `BUILD SUCCEEDED`;
+  - `bash scripts/test-fast` przeszedł:
+    `TestResults/20260710-021927-29395-Fast.xcresult`;
+  - `bash scripts/test-all` przeszedł:
+    - `Fast passed (118 tests)`:
+      `TestResults/20260710-024601-34937-Fast.xcresult`;
+    - `Integration passed (15 tests)`:
+      `TestResults/20260710-024601-34937-Integration.xcresult`;
+    - `ML passed (1 tests)`:
+      `TestResults/20260710-024601-34937-ML.xcresult`;
+    - narzędzia Python: `Ran 8 tests ... OK`;
+  - `bash scripts/smoke-app-target.sh` przeszedł:
+    `Recorduck app smoke test passed`.
+  - Po dodaniu maskotki do UI `bash scripts/test-fast` przeszedł:
+    `TestResults/20260710-114443-45389-Fast.xcresult`.
+  - Po dodaniu maskotki do UI `bash scripts/test-all` przeszedł:
+    - `Fast passed (118 tests)`:
+      `TestResults/20260710-123502-58673-Fast.xcresult`;
+    - `Integration passed (15 tests)`:
+      `TestResults/20260710-123502-58673-Integration.xcresult`;
+    - `ML passed (1 tests)`:
+      `TestResults/20260710-123502-58673-ML.xcresult`;
+    - narzędzia Python: `Ran 8 tests ... OK`.
+
+### Ustawienia folderu transkrypcji
+
+- Dodano okno `Ustawienia...` otwierane z menu status itemu Recorduck.
+- Ustawienia pokazują aktualny folder transkrypcji, pozwalają wybrać nowy
+  katalog przez `NSOpenPanel`, otworzyć folder w Finderze i przywrócić
+  domyślny zapis w Application Support.
+- Wybór folderu używa istniejącego `DestinationFolderBookmarkStore` i
+  security-scoped bookmarka.
+- `ManualRecordingController` rozwiązuje bookmark przy starcie nowej sesji i
+  tworzy katalog sesji bezpośrednio pod wybranym folderem. Aktywna sesja
+  zachowuje własny `FileSessionStore`, więc zmiana ustawienia nie przenosi
+  trwającego nagrania.
+- Dodano inicjalizator `FileSessionStore(sessionsDirectory:)` oraz test
+  potwierdzający zapis sesji bezpośrednio pod wskazanym katalogiem.
+- Walidacja:
+  - `xcodegen generate --spec project.yml --project . --project-root . --quiet`;
+  - `Fast passed (118 tests)`:
+    `TestResults/20260710-024601-34937-Fast.xcresult`;
+  - `Integration passed (15 tests)`:
+    `TestResults/20260710-024601-34937-Integration.xcresult`;
+  - `ML passed (1 tests)`:
+    `TestResults/20260710-024601-34937-ML.xcresult`;
+  - narzędzia Python: `Ran 8 tests ... OK`;
+  - `Recorduck app smoke test passed`.
+
 ## 2026-07-09
 
 ### GitHub README

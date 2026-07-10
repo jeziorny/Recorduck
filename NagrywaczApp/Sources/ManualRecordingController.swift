@@ -6,15 +6,18 @@ import NagrywaczAudioHAL
 import NagrywaczCore
 
 actor ManualRecordingController {
-    private let sessionStore: FileSessionStore
+    private let defaultSessionStore: FileSessionStore
+    private let destinationFolderBookmarkStore: DestinationFolderBookmarkStore?
     private let sourceResolver: AudioSourceResolver
     private var activeRun: ActiveRecordingRun?
 
     init(
         sessionStore: FileSessionStore,
+        destinationFolderBookmarkStore: DestinationFolderBookmarkStore? = nil,
         sourceResolver: AudioSourceResolver = AudioSourceResolver()
     ) {
-        self.sessionStore = sessionStore
+        defaultSessionStore = sessionStore
+        self.destinationFolderBookmarkStore = destinationFolderBookmarkStore
         self.sourceResolver = sourceResolver
     }
 
@@ -81,6 +84,9 @@ actor ManualRecordingController {
             return status()
         }
         activeRun = nil
+        defer {
+            run.stopAccessingSecurityScopedDestination()
+        }
 
         run.drainTask.cancel()
         await run.drainTask.value
@@ -99,8 +105,8 @@ actor ManualRecordingController {
             state: .finalizing,
             endedAt: endedAt
         )
-        try await sessionStore.save(finalizing)
-        try await sessionStore.append(
+        try await run.sessionStore.save(finalizing)
+        try await run.sessionStore.append(
             SessionJournalEvent(
                 timestamp: endedAt,
                 kind: .recordingStopped,
@@ -112,8 +118,8 @@ actor ManualRecordingController {
             state: .queued,
             endedAt: endedAt
         )
-        try await sessionStore.save(queued)
-        try await sessionStore.append(
+        try await run.sessionStore.save(queued)
+        try await run.sessionStore.append(
             SessionJournalEvent(
                 timestamp: endedAt,
                 kind: .processingQueued,
@@ -135,6 +141,15 @@ actor ManualRecordingController {
     private func start(
         source: NagrywaczAudio.AudioSource
     ) async throws -> ManualRecordingStatus {
+        let destination = try await recordingDestination()
+        let sessionStore = destination.sessionStore
+        var completedStart = false
+        defer {
+            if !completedStart {
+                destination.stopAccessingSecurityScopedDestination()
+            }
+        }
+
         let sessionID = UUID()
         let startedAt = Date()
         let session = RecordingSession(
@@ -241,6 +256,7 @@ actor ManualRecordingController {
 
         let run = ActiveRecordingRun(
             session: session,
+            sessionStore: sessionStore,
             source: source,
             outputDirectory: outputDirectory,
             pipeline: pipeline,
@@ -248,10 +264,48 @@ actor ManualRecordingController {
             remoteRing: remoteRing,
             microphoneCapture: microphoneCapture,
             processTapCapture: processTapCapture,
-            drainTask: drainTask
+            drainTask: drainTask,
+            securityScopedDestinationURL: destination
+                .securityScopedDestinationURL
         )
         activeRun = run
+        completedStart = true
         return status()
+    }
+
+    private func recordingDestination() async throws -> RecordingDestination {
+        guard let destinationFolderBookmarkStore else {
+            return RecordingDestination(
+                sessionStore: defaultSessionStore,
+                securityScopedDestinationURL: nil
+            )
+        }
+
+        let bookmark: DestinationFolderBookmark?
+        do {
+            bookmark = try await destinationFolderBookmarkStore.resolve()
+        } catch {
+            throw ManualRecordingControllerError.destinationFolderUnavailable(
+                String(describing: error)
+            )
+        }
+        guard let bookmark else {
+            return RecordingDestination(
+                sessionStore: defaultSessionStore,
+                securityScopedDestinationURL: nil
+            )
+        }
+
+        let shouldStopAccessing = bookmark.url
+            .startAccessingSecurityScopedResource()
+        return RecordingDestination(
+            sessionStore: FileSessionStore(
+                sessionsDirectory: bookmark.url
+            ),
+            securityScopedDestinationURL: shouldStopAccessing
+                ? bookmark.url
+                : nil
+        )
     }
 
     private func hostTicksPerSecond() throws -> Double {
@@ -321,6 +375,7 @@ enum ManualRecordingControllerError:
     case processTapDidNotStart
     case streamFormatUnavailable
     case hostClockUnavailable
+    case destinationFolderUnavailable(String)
 
     var description: String {
         switch self {
@@ -343,12 +398,15 @@ enum ManualRecordingControllerError:
             return "Nie udało się odczytać formatu audio Process Tap."
         case .hostClockUnavailable:
             return "Nie udało się odczytać zegara hosta."
+        case let .destinationFolderUnavailable(message):
+            return "Nie udało się użyć folderu transkrypcji: \(message)"
         }
     }
 }
 
 private struct ActiveRecordingRun {
     let session: RecordingSession
+    let sessionStore: FileSessionStore
     let source: NagrywaczAudio.AudioSource
     let outputDirectory: URL
     let pipeline: DualTrackAudioPipeline
@@ -357,6 +415,20 @@ private struct ActiveRecordingRun {
     let microphoneCapture: AVAudioEngineMicrophoneCapture
     let processTapCapture: PrivateProcessTapCapture
     let drainTask: Task<Void, Never>
+    let securityScopedDestinationURL: URL?
+
+    func stopAccessingSecurityScopedDestination() {
+        securityScopedDestinationURL?.stopAccessingSecurityScopedResource()
+    }
+}
+
+private struct RecordingDestination {
+    let sessionStore: FileSessionStore
+    let securityScopedDestinationURL: URL?
+
+    func stopAccessingSecurityScopedDestination() {
+        securityScopedDestinationURL?.stopAccessingSecurityScopedResource()
+    }
 }
 
 private final class ManualProcessTapWriterBox: @unchecked Sendable {

@@ -16,6 +16,7 @@ modulow w kodzie nadal uzywa historycznego prefiksu `Nagrywacz*`.
 - zapisuje robocze segmenty audio lokalnie w Application Support;
 - przygotowuje dane do lokalnego przetwarzania/transkrypcji;
 - dziala jako aplikacja menu bar, bez okna w Docku;
+- pozwala wybrac folder docelowy transkrypcji w `Ustawienia...`;
 - udostepnia deep linki `recorduck://start-meet` i `recorduck://stop`;
 - zachowuje kompatybilny alias `nagrywacz://` dla starszych linkow.
 
@@ -37,7 +38,9 @@ Docelowy eksport sesji obejmuje:
 6. Obie sciezki trafiaja do osobnych ring bufferow i segmentow CAF.
 7. Dane sesji, dziennik i segmenty sa zapisywane lokalnie pod:
    `~/Library/Application Support/Recorduck/`.
-8. Po zakonczeniu nagrania sesja moze zostac przekazana do lokalnego workera
+8. Folder docelowy transkrypcji mozna zmienic w `Ustawienia...`; wybor jest
+   zapisywany jako security-scoped bookmark.
+9. Po zakonczeniu nagrania sesja moze zostac przekazana do lokalnego workera
    transkrypcji.
 
 Przegladarka ani aplikacja konferencyjna nie dostaje platformowego zdarzenia
@@ -60,6 +63,16 @@ recorduck://start-meet
 Recorduck probuje wtedy uruchomic nagrywanie z preferowanym zrodlem
 Google Chrome/Meet i przez krotki czas czeka na aktywne audio, zeby mozna bylo
 uzbroic nagrywanie juz z lobby Meet.
+
+## Identyfikacja wizualna
+
+Recorduck uzywa dedykowanych assetow graficznych:
+
+- `Recorduck.icns` jako ikona aplikacji;
+- `RecorduckMenuBar-Template` jako natywna template icon w menu bar;
+- `RecorduckMascot` w oknie ustawien.
+
+Zrodla assetow znajduja sie w `NagrywaczApp/Resources/`.
 
 ## Prywatnosc
 
@@ -120,7 +133,10 @@ bash scripts/test-fast
 Aktualny zweryfikowany wynik:
 
 ```text
-Fast passed (117 tests)
+Fast passed (118 tests)
+Integration passed (15 tests)
+ML passed (1 tests)
+Ran 8 tests ... OK
 ```
 
 Smoke aplikacji:

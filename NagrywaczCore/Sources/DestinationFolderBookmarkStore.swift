@@ -110,9 +110,21 @@ public struct DestinationFolderBookmark:
 public enum DestinationFolderBookmarkStoreError:
     Error,
     Sendable,
-    Equatable
+    Equatable,
+    CustomStringConvertible
 {
     case folderDoesNotExist(String)
     case notAFolder(String)
     case corruptBookmark
+
+    public var description: String {
+        switch self {
+        case let .folderDoesNotExist(path):
+            return "Folder nie istnieje: \(path)"
+        case let .notAFolder(path):
+            return "To nie jest folder: \(path)"
+        case .corruptBookmark:
+            return "Nie mogę odczytać zapisanego folderu. Wybierz go ponownie."
+        }
+    }
 }
