@@ -54,6 +54,8 @@ Ten plik zapisuje wykonane zmiany techniczne, wyniki walidacji i otwarte ogranic
   że test bez aktywnego Meet/Chrome/Teams/Zoom nie tworzy sesji ani plików.
 - Walidacja po poprawce feedbacku startu: `bash scripts/test-fast` przeszedł:
   `TestResults/20260710-214640-80827-Fast.xcresult`.
+- `bash scripts/smoke-app-target.sh` przeszedł po poprawce feedbacku startu:
+  `Recorduck app smoke test passed`.
 
 ### Ustawienia folderu transkrypcji
 
